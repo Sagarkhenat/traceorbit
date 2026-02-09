@@ -1,0 +1,90 @@
+ion-content {
+  // This tells Ionic to add extra padding at the bottom equal to the device's safe area
+  // We add + 20px for a little extra breathing room
+  --padding-bottom: calc(var(--ion-safe-area-bottom) + 20px);
+}
+
+// Optional: Ensure the list itself doesn't clip the ripple effect
+ion-list {
+  padding-bottom: var(--ion-safe-area-bottom);
+}
+
+/* Deep Space Background */
+.space-background {
+  --background: #0b0d17; /* Very dark blue */
+}
+
+/* 2. Text Utilities */
+.text-white { color: #ffffff; }
+.text-gray { color: #a0a0a0; }
+.font-bold { font-weight: 700; }
+
+.bg-transparent {
+  background: transparent !important;
+}
+
+/* 3. Floating Cards */
+.asteroid-card {
+  --background: #15192b; /* Slightly lighter blue */
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  margin: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* 4. Icon Wrappers */
+.icon-wrapper {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+
+  &.safe {
+    background: rgba(45, 211, 111, 0.15); /* Translucent Green */
+    color: #2dd36f;
+  }
+
+  &.danger {
+    background: rgba(235, 68, 90, 0.15); /* Translucent Red */
+    color: #eb445a;
+    animation: pulse 2s infinite; /* Make it scary! */
+  }
+}
+
+/* 5. Mini Stats */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.stat-pill {
+  font-size: 12px;
+  color: #8c9eff;
+  background: rgba(140, 158, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* 6. Animations */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.bounce-in {
+  animation: bounceIn 0.5s ease-out;
+}
+
+@keyframes bounceIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,85 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Mission Control"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Target Analysis</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="space-background">
+
+  @if(!showAsteroid){
+    <div class="ion-text-center ion-padding">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Acquiring Satellite Lock...</p>
+    </div>
+  }@else {
+
+    <div class="hero-section ion-text-center"
+      [class.hazardous]="showAsteroid.is_potentially_hazardous_asteroid"
+      [class.safe]="!showAsteroid.is_potentially_hazardous_asteroid" >
+
+      <ion-icon [name]="showAsteroid.is_potentially_hazardous_asteroid ? 'alert-circle' : 'shield-checkmark'" size="large"></ion-icon>
+      <h1>{{ showAsteroid.name }}</h1>
+      <ion-badge [color]="showAsteroid.is_potentially_hazardous_asteroid ? 'danger' : 'success'">
+        {{ showAsteroid.is_potentially_hazardous_asteroid ? 'POTENTIALLY HAZARDOUS' : 'NON-THREATENING' }}
+      </ion-badge>
+    </div>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="telemetry-card">
+            <ion-card-header>
+              <ion-card-subtitle>VELOCITY</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <h2>{{ showAsteroid.close_approach_data[0].relative_velocity.kilometers_per_hour | number:'1.0-0' }}</h2>
+              <p>km/h</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="6">
+          <ion-card class="telemetry-card">
+            <ion-card-header>
+              <ion-card-subtitle>DIAMETER</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <h2>{{ showAsteroid.estimated_diameter.meters.estimated_diameter_max | number:'1.0-1' }}</h2>
+              <p>meters</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size="12">
+          <ion-card class="telemetry-card highlight-card">
+            <ion-card-header>
+              <ion-card-subtitle>MISS DISTANCE</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <h1>{{ showAsteroid.close_approach_data[0].miss_distance.kilometers | number }} km</h1>
+              <p class="sub-text">Approx {{ (showAsteroid.close_approach_data[0].miss_distance.kilometers / 384400) | number:'1.1-1' }} Lunar Distances</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="ion-padding ion-text-center">
+      <p class="data-label">OBSERVATION DATE</p>
+      <p class="data-value">{{ showAsteroid.close_approach_data[0].close_approach_date_full }}</p>
+    </div>
+
+  }
+
+
+
+
+
+
+
+</ion-content>

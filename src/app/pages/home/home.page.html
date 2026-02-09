@@ -1,0 +1,80 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>
+      Trace Orbit 🛰️
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-datetime-button datetime="datetime"></ion-datetime-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="space-background">
+
+  <ion-modal [keepContentsMounted]="true" #dateModal>
+    <ng-template>
+      <ion-datetime
+        id="datetime"
+        presentation="date"
+        [max]="'2030-12-31'"
+        (ionChange)="updateDate($event)">
+      </ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+
+  <div class="ion-padding-start ion-padding-top">
+    <h2 class="text-white">Today's Approach</h2>
+    <p class="text-gray">{{ today | date:'fullDate' }}</p>
+  </div>
+
+  @if (isLoading) {
+    <ion-list>
+      @for (i of [1,2,3,4,5]; track $index) {
+        <ion-item lines="none" class="asteroid-card">
+          <ion-skeleton-text animated style="width: 40px; height: 40px; border-radius: 50%" slot="start"></ion-skeleton-text>
+          <ion-label>
+            <h3><ion-skeleton-text animated style="width: 60%"></ion-skeleton-text></h3>
+            <p><ion-skeleton-text animated style="width: 40%"></ion-skeleton-text></p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  @else {
+    <ion-list class="bg-transparent">
+      @for (rock of asteroids; track rock.id) {
+
+        <ion-item lines="none" class="asteroid-card bounce-in" button="true" detail="true" [routerLink]="['/details', rock.id]">
+
+          <div slot="start" class="icon-wrapper"
+              [class.danger]="rock.is_potentially_hazardous_asteroid"
+              [class.safe]="!rock.is_potentially_hazardous_asteroid">
+            <ion-icon [name]="rock.is_potentially_hazardous_asteroid ? 'alert-circle' : 'planet'"></ion-icon>
+          </div>
+
+          <ion-label>
+            <h2 class="text-white font-bold">{{ rock.name }}</h2>
+            <p class="text-gray">
+              Miss Distance: {{ rock.close_approach_data[0].miss_distance.kilometers | number:'1.0-0' }} km
+            </p>
+
+            <div class="stats-row">
+              <span class="stat-pill">
+                Ø {{ rock.estimated_diameter.meters.estimated_diameter_max | number:'1.0-1' }} m
+              </span>
+
+              @if (rock.is_potentially_hazardous_asteroid) {
+                <ion-badge color="danger">HAZARDOUS</ion-badge>
+              }
+            </div>
+          </ion-label>
+
+        </ion-item>
+
+      }
+    </ion-list>
+  }
+
+</ion-content>
